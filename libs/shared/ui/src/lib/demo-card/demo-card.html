@@ -1,0 +1,16 @@
+<article class="demo-card">
+  <div class="demo-card__meta">
+    <span>{{ demo().category }}</span>
+    <code>nx serve {{ demo().appName }}</code>
+  </div>
+  <h3>{{ demo().title }}</h3>
+  <p>{{ demo().summary }}</p>
+  <ul>
+    @for (highlight of demo().highlights; track highlight) {
+      <li>{{ highlight }}</li>
+    }
+  </ul>
+  <a [href]="demoHref()" target="_blank" rel="noreferrer">
+    {{ linkLabel() }}
+  </a>
+</article>

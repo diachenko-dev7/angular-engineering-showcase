@@ -1,0 +1,19 @@
+﻿<main class="demo-shell">
+  <header class="hero">
+    <a class="hero__back" href="http://localhost:4200">Back to showcase</a>
+    <p class="eyebrow">Angular Engineering Showcase</p>
+    <h1>{{ title() }}</h1>
+    <p class="subtitle">{{ subtitle() }}</p>
+    <div class="badges">
+      @for (badge of badges(); track badge) {
+        <span>{{ badge }}</span>
+      }
+    </div>
+    @if (sourcePath()) {
+      <code>{{ sourcePath() }}</code>
+    }
+  </header>
+  <section class="content">
+    <ng-content />
+  </section>
+</main>

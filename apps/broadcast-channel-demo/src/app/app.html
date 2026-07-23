@@ -1,0 +1,37 @@
+﻿<aes-demo-shell
+  title="BroadcastChannel with leader election"
+  subtitle="A browser API wrapped behind an Angular service, exposed as an RxJS stream, and enriched with simple peer coordination."
+  [badges]="['Browser API', 'RxJS wrapper', 'Leader election', 'Multi-tab safe']"
+  sourcePath="apps/broadcast-channel-demo/src/app/broadcast-channel.service.ts"
+>
+  <section class="grid">
+    <aes-metric-card label="This tab" [value]="channel.clientName" [hint]="channel.supported ? 'BroadcastChannel supported' : 'Fallback needed'" />
+    <aes-metric-card label="Known tabs" [value]="channel.peers().length" hint="Heartbeat based peer list" />
+    <aes-metric-card label="Leader" [value]="channel.isLeader() ? 'this tab' : channel.leaderId().slice(0, 8)" hint="Lowest stable id wins" />
+  </section>
+
+  <section class="panel">
+    <h2>Send a message</h2>
+    <p>Open this app in two browser tabs, send a message, and watch the stream update without polling.</p>
+    <form (ngSubmit)="send()">
+      <input name="message" [(ngModel)]="draft" aria-label="Message" />
+      <button type="submit">Broadcast</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>RxJS message stream</h2>
+    @if (messages().length === 0) {
+      <p>No chat messages yet. Heartbeats are intentionally filtered out of the UI stream.</p>
+    } @else {
+      <ul class="messages">
+        @for (message of messages(); track message.id) {
+          <li>
+            <strong>{{ message.senderName }}</strong>
+            <span>{{ message.text }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</aes-demo-shell>

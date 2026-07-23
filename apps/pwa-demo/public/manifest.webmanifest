@@ -1,0 +1,17 @@
+{
+  "name": "Angular Engineering Showcase PWA",
+  "short_name": "AES PWA",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0ea5e9",
+  "description": "Installable Angular demo showing PWA UX decisions.",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

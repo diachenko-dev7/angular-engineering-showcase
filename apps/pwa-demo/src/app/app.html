@@ -1,0 +1,27 @@
+﻿<aes-demo-shell
+  title="PWA install and app-shell UX"
+  subtitle="A focused PWA example for discussing installability, manifest metadata, offline expectations, and product trade-offs."
+  [badges]="['PWA', 'Manifest', 'Install prompt', 'App shell']"
+  sourcePath="apps/pwa-demo/public/manifest.webmanifest"
+>
+  <section class="grid">
+    <aes-metric-card label="Display mode" [value]="displayMode()" hint="browser vs standalone" />
+    <aes-metric-card label="Install prompt" [value]="installAvailable() ? 'available' : 'not available yet'" hint="Captured beforeinstallprompt" />
+    <aes-metric-card label="Offline strategy" value="documented" hint="Pair with Service Worker demo" />
+  </section>
+
+  <section class="panel">
+    <h2>Install flow</h2>
+    <p>The app captures the browser install event instead of showing a fake install button unconditionally.</p>
+    <button type="button" (click)="install()" [disabled]="!installAvailable()">Install app</button>
+  </section>
+
+  <section class="panel">
+    <h2>PWA checklist</h2>
+    <ul>
+      @for (item of checklist; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </section>
+</aes-demo-shell>

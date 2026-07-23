@@ -1,0 +1,91 @@
+{
+  "name": "forms-architecture-demo",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "aes",
+  "sourceRoot": "apps/forms-architecture-demo/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/forms-architecture-demo",
+        "browser": "apps/forms-architecture-demo/src/main.ts",
+        "tsConfig": "apps/forms-architecture-demo/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/forms-architecture-demo/public"
+          }
+        ],
+        "styles": [
+          "apps/forms-architecture-demo/src/styles.scss"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "production": {
+          "buildTarget": "forms-architecture-demo:build:production"
+        },
+        "development": {
+          "buildTarget": "forms-architecture-demo:build:development"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "watch": false,
+        "buildTarget": "forms-architecture-demo:build",
+        "tsConfig": "apps/forms-architecture-demo/tsconfig.spec.json",
+        "runner": "vitest",
+        "setupFiles": [
+          "tools-test-setup.ts"
+        ]
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "forms-architecture-demo:build",
+        "staticFilePath": "dist/apps/forms-architecture-demo/browser",
+        "spa": true
+      }
+    }
+  }
+}

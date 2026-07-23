@@ -1,0 +1,48 @@
+﻿.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.panel,
+.line-item {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 1.25rem;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.line-item {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  background: rgba(2, 6, 23, 0.35);
+}
+
+.line-item div:first-child,
+ul {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.stepper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 999px;
+  color: #082f49;
+  background: #7dd3fc;
+  font-weight: 900;
+}
+
+h2,
+p,
+ul {
+  margin: 0;
+}

@@ -1,0 +1,37 @@
+﻿<aes-demo-shell
+  title="Typed reactive forms architecture"
+  subtitle="A compact example of typed controls, reusable validation messages, and mapping form state to a command model."
+  [badges]="['Typed forms', 'Validation strategy', 'View-model mapping', 'ReactiveFormsModule']"
+  sourcePath="apps/forms-architecture-demo/src/app/app.ts"
+>
+  <section class="grid">
+    <aes-metric-card label="Form status" [value]="form.status" hint="Reactive form state" />
+    <aes-metric-card label="Invalid fields" [value]="invalidFields()" hint="Derived validation metric" />
+    <aes-metric-card label="Command ready" [value]="submitted() ? 'yes' : 'no'" hint="Submit boundary" />
+  </section>
+
+  <form class="panel" [formGroup]="form" (ngSubmit)="submit()">
+    <label>Name <input formControlName="name" /></label>
+    <span class="error">{{ errorFor('name') }}</span>
+
+    <label>Email <input formControlName="email" /></label>
+    <span class="error">{{ errorFor('email') }}</span>
+
+    <label>Seniority
+      <select formControlName="seniority">
+        <option value="mid">Mid</option>
+        <option value="senior">Senior</option>
+        <option value="staff">Staff</option>
+      </select>
+    </label>
+
+    <button type="submit">Submit command</button>
+  </form>
+
+  @if (submitted(); as command) {
+    <section class="panel">
+      <h2>Submitted command</h2>
+      <pre>{{ command | json }}</pre>
+    </section>
+  }
+</aes-demo-shell>

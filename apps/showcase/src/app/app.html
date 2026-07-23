@@ -1,0 +1,48 @@
+﻿<main class="showcase">
+  <section class="hero">
+    <p class="eyebrow">Angular Engineering Showcase</p>
+    <h1>Production-oriented Angular examples for architecture interviews.</h1>
+    <p class="hero__copy">
+      A curated Nx monorepo with focused demos for browser APIs, Angular Signals, SSR, PWA behavior,
+      performance, forms architecture, and testing boundaries.
+    </p>
+    <div class="hero__actions">
+      <a href="#demos">Explore demos</a>
+      <a href="https://nx.dev" target="_blank" rel="noreferrer">Built with Nx</a>
+    </div>
+  </section>
+
+  <section class="metrics" aria-label="Project metrics">
+    <aes-metric-card label="Demo apps" [value]="demos.length" hint="Separate Nx applications" />
+    <aes-metric-card label="Categories" [value]="categories" hint="Browser, Angular, platform, quality" />
+    <aes-metric-card label="Shared libs" value="4" hint="UI, shell, models, utilities" />
+  </section>
+
+  <section class="architecture">
+    <div>
+      <p class="eyebrow">Architecture</p>
+      <h2>One portfolio shell, many isolated demos.</h2>
+      <p>
+        The main app explains the engineering decisions. Each demo is a small standalone app that can be
+        served, tested, and discussed independently while sharing presentation primitives from libraries.
+      </p>
+    </div>
+    <ol>
+      <li><strong>Browser API boundary:</strong> wrap APIs like BroadcastChannel, Worker, and Service Worker in services.</li>
+      <li><strong>Angular-first state:</strong> show Signals where local synchronous state shines and RxJS where streams fit.</li>
+      <li><strong>Interview-ready docs:</strong> every demo names the trade-offs and source path directly in the UI.</li>
+    </ol>
+  </section>
+
+  <section id="demos" class="demos">
+    <div class="section-heading">
+      <p class="eyebrow">Demo matrix</p>
+      <h2>8+ focused examples with clear talking points.</h2>
+    </div>
+    <div class="demo-grid">
+      @for (demo of demos; track demo.slug) {
+        <aes-demo-card [demo]="demo" />
+      }
+    </div>
+  </section>
+</main>

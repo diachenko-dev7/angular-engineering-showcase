@@ -1,0 +1,39 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "esnext",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "strict": true,
+    "paths": {
+      "@showcase/ui": [
+        "./libs/shared/ui/src/index.ts"
+      ],
+      "@showcase/demo-shell": [
+        "./libs/shared/demo-shell/src/index.ts"
+      ],
+      "@showcase/models": [
+        "./libs/shared/models/src/index.ts"
+      ],
+      "@showcase/utils": [
+        "./libs/shared/utils/src/index.ts"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
+}

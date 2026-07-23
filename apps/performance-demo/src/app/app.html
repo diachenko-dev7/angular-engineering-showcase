@@ -1,0 +1,31 @@
+﻿<aes-demo-shell
+  title="Angular performance patterns"
+  subtitle="A discussion-oriented demo for OnPush-friendly state, lazy boundaries, and deferrable UI decisions."
+  [badges]="['OnPush', 'Immutable state', 'Deferred views', 'Bundle thinking']"
+  sourcePath="apps/performance-demo/src/app/app.ts"
+>
+  <section class="grid">
+    <aes-metric-card label="Feature cost" [value]="totalCost() + ' kb'" hint="Illustrative bundle pressure" />
+    <aes-metric-card label="Deferrable cost" [value]="deferredCost() + ' kb'" hint="Candidates for lazy/defer" />
+    <aes-metric-card label="Change detection" value="OnPush" hint="Stable inputs and signals" />
+  </section>
+
+  <section class="panel">
+    <h2>Feature budget table</h2>
+    @for (row of rows(); track row.name) {
+      <div class="row">
+        <strong>{{ row.name }}</strong>
+        <span>{{ row.pattern }}</span>
+        <code>{{ row.cost }} kb</code>
+      </div>
+    }
+    <button type="button" (click)="showDeferred.set(!showDeferred())">Toggle deferred panel</button>
+  </section>
+
+  @if (showDeferred()) {
+    <section class="panel accent">
+      <h2>Deferred panel loaded</h2>
+      <p>This stands in for charting, rich editors, maps, or other expensive UI that should not block the initial route.</p>
+    </section>
+  }
+</aes-demo-shell>

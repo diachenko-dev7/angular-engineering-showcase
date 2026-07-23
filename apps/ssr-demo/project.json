@@ -1,0 +1,96 @@
+{
+  "name": "ssr-demo",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "aes",
+  "sourceRoot": "apps/ssr-demo/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/ssr-demo",
+        "browser": "apps/ssr-demo/src/main.ts",
+        "tsConfig": "apps/ssr-demo/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/ssr-demo/public"
+          }
+        ],
+        "styles": [
+          "apps/ssr-demo/src/styles.scss"
+        ],
+        "server": "apps/ssr-demo/src/main.server.ts",
+        "ssr": {
+          "entry": "apps/ssr-demo/src/server.ts"
+        },
+        "outputMode": "server"
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "production": {
+          "buildTarget": "ssr-demo:build:production"
+        },
+        "development": {
+          "buildTarget": "ssr-demo:build:development"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "watch": false,
+        "buildTarget": "ssr-demo:build",
+        "tsConfig": "apps/ssr-demo/tsconfig.spec.json",
+        "runner": "vitest",
+        "setupFiles": [
+          "tools-test-setup.ts"
+        ]
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "ssr-demo:build",
+        "staticFilePath": "dist/apps/ssr-demo/browser",
+        "spa": true
+      }
+    }
+  }
+}

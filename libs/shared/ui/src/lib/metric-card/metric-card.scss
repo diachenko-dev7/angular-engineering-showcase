@@ -1,0 +1,18 @@
+﻿.metric-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 1rem;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+span,
+small {
+  color: #94a3b8;
+}
+
+strong {
+  color: #f8fafc;
+  font-size: 1.6rem;
+}

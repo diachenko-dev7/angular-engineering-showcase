@@ -1,0 +1,30 @@
+﻿<aes-demo-shell
+  title="Service Worker cache strategies"
+  subtitle="A custom worker demonstrates cache-first assets, network-first navigation, and an offline fallback without hiding the strategy."
+  [badges]="['Service Worker', 'Cache API', 'Offline fallback', 'Strategy log']"
+  sourcePath="apps/service-worker-demo/public/demo-sw.js"
+>
+  <section class="grid">
+    <aes-metric-card label="Network" [value]="online() ? 'online' : 'offline'" hint="navigator.onLine" />
+    <aes-metric-card label="Worker" [value]="registrationState()" hint="Explicit registration for demo clarity" />
+    <aes-metric-card label="Fallback" value="offline.html" hint="Served for failed navigations" />
+  </section>
+
+  <section class="panel">
+    <h2>Try it</h2>
+    <p>Register the worker, build/serve the production app, then use DevTools offline mode and reload.</p>
+    <div class="actions">
+      <button type="button" (click)="registerWorker()">Register worker</button>
+      <button type="button" (click)="clearCaches()">Clear caches</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Strategy log</h2>
+    <ul>
+      @for (entry of strategyLog(); track entry) {
+        <li>{{ entry }}</li>
+      }
+    </ul>
+  </section>
+</aes-demo-shell>

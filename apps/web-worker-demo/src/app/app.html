@@ -1,0 +1,31 @@
+﻿<aes-demo-shell
+  title="Web Worker performance boundary"
+  subtitle="Run the same prime-counting calculation on the main thread and in a worker to make UI responsiveness trade-offs visible."
+  [badges]="['Web Worker', 'CPU-bound work', 'Before/after metrics', 'Main-thread protection']"
+  sourcePath="apps/web-worker-demo/src/app/prime.worker.ts"
+>
+  <section class="panel controls">
+    <label>
+      Prime search limit
+      <input type="range" min="50000" max="250000" step="25000" [value]="limit()" (input)="limit.set(+$any($event.target).value)" />
+      <strong>{{ limit() }}</strong>
+    </label>
+    <div class="actions">
+      <button type="button" (click)="runOnMainThread()" [disabled]="busy()">Run on main thread</button>
+      <button type="button" (click)="runInWorker()" [disabled]="busy()">Run in worker</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <aes-metric-card label="UI state" [value]="busy() ? 'working' : 'responsive'" hint="Try moving the slider during a run" />
+    <aes-metric-card label="Last mode" [value]="result()?.mode ?? 'not run'" hint="Same algorithm, different boundary" />
+    <aes-metric-card label="Duration" [value]="result() ? formatDuration(result()!.durationMs) : '0 ms'" hint="Measured with performance.now" />
+  </section>
+
+  @if (result(); as run) {
+    <section class="panel">
+      <h2>Result</h2>
+      <p>Found <strong>{{ run.primes }}</strong> primes using the <strong>{{ run.mode }}</strong> path.</p>
+    </section>
+  }
+</aes-demo-shell>

@@ -1,0 +1,25 @@
+﻿<aes-demo-shell
+  title="Testing browser abstractions"
+  subtitle="The demo isolates localStorage and time behind injectable ports so unit tests can replace risky browser globals."
+  [badges]="['Testable services', 'Browser ports', 'Mock boundaries', 'Risk-based coverage']"
+  sourcePath="apps/testing-demo/src/app/browser-ports.ts"
+>
+  <section class="grid">
+    <aes-metric-card label="Browser globals" value="2" hint="localStorage and Date" />
+    <aes-metric-card label="Ports" value="2" hint="StoragePort and ClockPort shape" />
+    <aes-metric-card label="Component state" [value]="savedPayload() ? 'saved' : 'draft'" hint="UI stays simple" />
+  </section>
+
+  <section class="panel">
+    <h2>Draft persistence</h2>
+    <textarea [(ngModel)]="draft" aria-label="Draft"></textarea>
+    <button type="button" (click)="save()">Save through service</button>
+  </section>
+
+  @if (savedPayload()) {
+    <section class="panel">
+      <h2>Serialized payload</h2>
+      <pre>{{ savedPayload() }}</pre>
+    </section>
+  }
+</aes-demo-shell>

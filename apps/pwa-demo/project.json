@@ -1,0 +1,91 @@
+{
+  "name": "pwa-demo",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "aes",
+  "sourceRoot": "apps/pwa-demo/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/pwa-demo",
+        "browser": "apps/pwa-demo/src/main.ts",
+        "tsConfig": "apps/pwa-demo/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/pwa-demo/public"
+          }
+        ],
+        "styles": [
+          "apps/pwa-demo/src/styles.scss"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "production": {
+          "buildTarget": "pwa-demo:build:production"
+        },
+        "development": {
+          "buildTarget": "pwa-demo:build:development"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "watch": false,
+        "buildTarget": "pwa-demo:build",
+        "tsConfig": "apps/pwa-demo/tsconfig.spec.json",
+        "runner": "vitest",
+        "setupFiles": [
+          "tools-test-setup.ts"
+        ]
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "pwa-demo:build",
+        "staticFilePath": "dist/apps/pwa-demo/browser",
+        "spa": true
+      }
+    }
+  }
+}

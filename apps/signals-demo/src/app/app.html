@@ -1,0 +1,37 @@
+﻿<aes-demo-shell
+  title="Signals store vs RxJS stream"
+  subtitle="A small cart store demonstrates writable signals, computed derivations, an effect audit trail, and where RxJS still fits."
+  [badges]="['signal store', 'computed', 'effect', 'RxJS comparison']"
+  sourcePath="apps/signals-demo/src/app/cart-signal-store.ts"
+>
+  <section class="grid">
+    <aes-metric-card label="Signal summary" [value]="signalSummary()" hint="Synchronous derived state" />
+    <aes-metric-card label="Discount" [value]="'$' + store.discount()" hint="computed from subtotal" />
+    <aes-metric-card label="RxJS total" [value]="(rxTotal$ | async) ?? 0" hint="Stream path for comparison" />
+  </section>
+
+  <section class="panel">
+    <h2>Signal store</h2>
+    @for (item of store.items(); track item.id) {
+      <div class="line-item">
+        <div>
+          <strong>{{ item.name }}</strong>
+          <span>${{ item.price }} x {{ item.quantity }}</span>
+        </div>
+        <div class="stepper">
+          <button type="button" (click)="decrement(item.id)">-</button>
+          <button type="button" (click)="increment(item.id)">+</button>
+        </div>
+      </div>
+    }
+  </section>
+
+  <section class="panel">
+    <h2>Effect audit trail</h2>
+    <ul>
+      @for (event of store.auditTrail(); track event) {
+        <li>{{ event }}</li>
+      }
+    </ul>
+  </section>
+</aes-demo-shell>

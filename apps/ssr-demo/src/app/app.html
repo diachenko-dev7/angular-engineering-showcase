@@ -1,0 +1,18 @@
+﻿<aes-demo-shell
+  title="SSR and browser boundary"
+  subtitle="An Angular SSR app that makes platform checks, hydration-safe state, and browser-only API access explicit."
+  [badges]="['Angular SSR', 'Hydration boundary', 'PLATFORM_ID', 'Browser guards']"
+  sourcePath="apps/ssr-demo/src/app/app.ts"
+>
+  <section class="grid">
+    <aes-metric-card label="Rendered on" [value]="renderedOn" hint="Computed from PLATFORM_ID" />
+    <aes-metric-card label="Browser APIs" [value]="canUseBrowserApis ? 'available' : 'guarded'" hint="Avoids window during SSR" />
+    <aes-metric-card label="Client events" [value]="clientEventCount()" hint="Only increments in browser" />
+  </section>
+
+  <section class="panel">
+    <h2>Hydration-safe interaction</h2>
+    <p>{{ boundarySummary() }}</p>
+    <button type="button" (click)="trackClientEvent()">Track browser-only event</button>
+  </section>
+</aes-demo-shell>
