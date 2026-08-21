@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pixi particles POC</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="hud">
+      <div class="hud__row">
+        <span>FPS</span>
+        <strong id="hud-fps">--</strong>
+      </div>
+      <div class="hud__row">
+        <span>Particles</span>
+        <strong id="hud-count">0</strong>
+      </div>
+      <label class="hud__row hud__row--slider">
+        <span>Count</span>
+        <input id="hud-slider" type="range" min="1000" max="5000" step="100" value="4000" />
+      </label>
+      <label class="hud__row hud__row--slider">
+        <span>Boids</span>
+        <input id="hud-boids" type="checkbox" checked />
+      </label>
+      <p class="hud__hint">Move to repel · Shift attract · Click burst</p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

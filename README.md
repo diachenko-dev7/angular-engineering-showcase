@@ -18,6 +18,7 @@ The project is intentionally structured as one main `showcase` app plus independ
 | `performance-demo` | OnPush mindset, immutable state, deferred UI decisions | `npm run start:performance` | `4207` |
 | `forms-architecture-demo` | Typed reactive forms, validation strategy, command mapping | `npm run start:forms` | `4208` |
 | `testing-demo` | Browser API ports, mockable services, risk-based tests | `npm run start:testing` | `4209` |
+| `pixi-particles-demo` | PixiJS 7 ParticleContainer, object pool, spatial grid, mouse forces | `npm run start:pixi` | `4210` |
 
 Run every app at once:
 
@@ -39,6 +40,7 @@ apps/
   performance-demo/
   forms-architecture-demo/
   testing-demo/
+  pixi-particles-demo/
 libs/shared/
   ui/
   demo-shell/
@@ -87,6 +89,7 @@ dist/pages/
   performance-demo/
   forms-architecture-demo/
   testing-demo/
+  pixi-particles-demo/
 ```
 
 The workflow in `.github/workflows/pages.yml` runs lint, builds the Pages artifact, uploads `dist/pages`, and deploys it with the official GitHub Pages action.
