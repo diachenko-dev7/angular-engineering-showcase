@@ -19,13 +19,15 @@ const apps = [
   { name: 'performance-demo', outDir: 'performance-demo' },
   { name: 'forms-architecture-demo', outDir: 'forms-architecture-demo' },
   { name: 'testing-demo', outDir: 'testing-demo' },
+  { name: 'pixi-particles-demo', outDir: 'pixi-particles-demo', bundler: 'vite' },
 ];
 
-function run(command, args) {
+function run(command, args, env = process.env) {
   const result = spawnSync(command, args, {
     cwd: root,
     stdio: 'inherit',
     shell: process.platform === 'win32',
+    env,
   });
 
   if (result.status !== 0) {
@@ -47,7 +49,12 @@ mkdirSync(publishDir, { recursive: true });
 
 for (const app of apps) {
   const baseHref = normalizeBase(`${baseRoot}${app.outDir}`);
-  run('npx', ['nx', 'build', app.name, '--configuration=production', `--base-href=${baseHref}`]);
+  if (app.bundler === 'vite') {
+    // Vite ignores Angular --base-href; pass the Pages path through the Vite config instead.
+    run('npx', ['nx', 'build', app.name], { ...process.env, PAGES_DEMO_BASE: baseHref });
+  } else {
+    run('npx', ['nx', 'build', app.name, '--configuration=production', `--base-href=${baseHref}`]);
+  }
 
   const destination = app.outDir ? join(publishDir, app.outDir) : publishDir;
   mkdirSync(destination, { recursive: true });

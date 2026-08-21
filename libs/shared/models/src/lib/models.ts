@@ -1,4 +1,10 @@
-export type DemoCategory = 'Browser API' | 'Angular Core' | 'Platform' | 'Architecture' | 'Quality';
+export type DemoCategory =
+  | 'Browser API'
+  | 'Angular Core'
+  | 'Platform'
+  | 'Architecture'
+  | 'Quality'
+  | 'Graphics';
 
 export interface DemoMetadata {
   readonly slug: string;
@@ -111,6 +117,18 @@ export const DEMOS: readonly DemoMetadata[] = [
     localPort: 4209,
     deployedPath: 'testing-demo/',
     sourcePath: 'apps/testing-demo/src/app',
+  },
+  {
+    slug: 'pixi-particles',
+    title: 'PixiJS particle field',
+    category: 'Graphics',
+    summary:
+      'Fullscreen PixiJS 7 field with a ParticleContainer, object pool, spatial grid, mouse forces, and Reynolds boids.',
+    highlights: ['ParticleContainer', 'Object pool', 'Spatial grid', 'Boids'],
+    appName: 'pixi-particles-demo',
+    localPort: 4210,
+    deployedPath: 'pixi-particles-demo/',
+    sourcePath: 'apps/pixi-particles-demo/src',
   },
 ];
 
