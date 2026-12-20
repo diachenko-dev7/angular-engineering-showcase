@@ -6,19 +6,19 @@ The project is intentionally structured as one main `showcase` app plus independ
 
 ## Demo apps
 
-| App | What it demonstrates | Run locally | Port |
+| App | What it demonstrates | Documentation | Run locally | Port |
 | --- | --- | --- | --- |
-| `showcase` | Portfolio landing page, demo matrix, architecture overview | `npm start` | `4200` |
-| `broadcast-channel-demo` | BroadcastChannel service abstraction, RxJS wrapper, leader election | `npm run start:broadcast` | `4201` |
-| `web-worker-demo` | Heavy calculation before/after, main-thread vs worker boundary | `npm run start:worker` | `4202` |
-| `service-worker-demo` | Cache-first assets, network-first navigation, offline fallback | `npm run start:service-worker` | `4203` |
-| `signals-demo` | Signal store, `computed`, `effect`, RxJS comparison | `npm run start:signals` | `4204` |
-| `pwa-demo` | Manifest, install prompt handling, app-shell UX | `npm run start:pwa` | `4205` |
-| `ssr-demo` | Angular SSR, platform guards, hydration-safe interaction | `npm run start:ssr` | `4206` |
-| `performance-demo` | OnPush mindset, immutable state, deferred UI decisions | `npm run start:performance` | `4207` |
-| `forms-architecture-demo` | Typed reactive forms, validation strategy, command mapping | `npm run start:forms` | `4208` |
-| `testing-demo` | Browser API ports, mockable services, risk-based tests | `npm run start:testing` | `4209` |
-| `pixi-particles-demo` | PixiJS 7 ParticleContainer, object pool, spatial grid, mouse forces | `npm run start:pixi` | `4210` |
+| `showcase` | Portfolio landing page, demo matrix, architecture overview | [Architecture overview](docs/architecture/overview.md) | `npm start` | `4200` |
+| `broadcast-channel-demo` | BroadcastChannel service abstraction, RxJS wrapper, leader election | [Demo guide](docs/demos/broadcast-channel.md) | `npm run start:broadcast` | `4201` |
+| `web-worker-demo` | Heavy calculation before/after, main-thread vs worker boundary | [Demo guide](docs/demos/web-worker.md) | `npm run start:worker` | `4202` |
+| `service-worker-demo` | Cache-first assets, network-first navigation, offline fallback | [Demo guide](docs/demos/service-worker.md) | `npm run start:service-worker` | `4203` |
+| `signals-demo` | Signal store, `computed`, `effect`, RxJS comparison | [Demo guide](docs/demos/signals.md) | `npm run start:signals` | `4204` |
+| `pwa-demo` | Manifest, install prompt handling, app-shell UX | [Demo guide](docs/demos/pwa.md) | `npm run start:pwa` | `4205` |
+| `ssr-demo` | Angular SSR, platform guards, hydration-safe interaction | [Demo guide](docs/demos/ssr.md) | `npm run start:ssr` | `4206` |
+| `performance-demo` | OnPush mindset, immutable state, deferred UI decisions | [Demo guide](docs/demos/performance.md) | `npm run start:performance` | `4207` |
+| `forms-architecture-demo` | Typed reactive forms, validation strategy, command mapping | [Demo guide](docs/demos/forms-architecture.md) | `npm run start:forms` | `4208` |
+| `testing-demo` | Browser API ports, mockable services, risk-based tests | [Demo guide](docs/demos/testing.md) | `npm run start:testing` | `4209` |
+| `pixi-particles-demo` | PixiJS 7 ParticleContainer, object pool, spatial grid, mouse forces | [Demo guide](docs/demos/pixi-particles.md) | `npm run start:pixi` | `4210` |
 
 Run every app at once:
 
